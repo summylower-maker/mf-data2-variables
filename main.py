@@ -8,7 +8,10 @@ import sys
 def load_line():
     folder = os.path.dirname(os.path.realpath(__file__))
     with open(os.path.join(folder, "entry.txt"), encoding="utf-8") as f:
-        return f.read()
+        line = f.read()
+    if not line.strip():
+        raise ValueError("entry.txt is empty")
+    return line
 
 
 def save_line(line):
